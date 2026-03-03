@@ -1,0 +1,2448 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Cabinet Maître TAWET — Avocate au Barreau du Cameroun</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --white: #ffffff;
+                --pearl: #fafbff;
+                --light: #f0f4ff;
+                --soft: #e8eeff;
+                --card: #ffffff;
+                --navy: #0a1628;
+                --navy2: #0d1f3c;
+                --blue: #1a3a6e;
+                --sky: #2563eb;
+                --sky-light: #3b82f6;
+                --cyan: #06b6d4;
+                --gold: #d97706;
+                --gold-bright: #f59e0b;
+                --gold-glow: #fbbf24;
+                --emerald: #059669;
+                --violet: #7c3aed;
+                --text: #0f172a;
+                --text2: #334155;
+                --muted: #64748b;
+                --border: rgba(37, 99, 235, 0.12);
+                --border2: rgba(37, 99, 235, 0.2);
+                --ff-head: "Cormorant Garamond", serif;
+                --ff-cap: "Cinzel", serif;
+                --ff-body: "DM Sans", sans-serif;
+                --glow-blue:
+                    0 0 40px rgba(37, 99, 235, 0.3),
+                    0 0 80px rgba(37, 99, 235, 0.15);
+                --glow-gold:
+                    0 0 30px rgba(245, 158, 11, 0.4),
+                    0 0 60px rgba(245, 158, 11, 0.2);
+                --glow-sm: 0 4px 24px rgba(37, 99, 235, 0.18);
+            }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: var(--ff-body);
+                background: var(--pearl);
+                color: var(--text);
+                overflow-x: hidden;
+                line-height: 1.7;
+            }
+            ::-webkit-scrollbar {
+                width: 4px;
+            }
+            ::-webkit-scrollbar-track {
+                background: var(--light);
+            }
+            ::-webkit-scrollbar-thumb {
+                background: var(--sky);
+                border-radius: 2px;
+            }
+
+            body::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+                opacity: 0.018;
+                pointer-events: none;
+                z-index: 9990;
+            }
+
+            #particles {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                width: 100%;
+                z-index: 1000;
+                padding: 1.6rem 5rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                transition: all 0.4s;
+            }
+            nav.solid {
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid var(--border);
+                padding: 1rem 5rem;
+                box-shadow: 0 2px 30px rgba(37, 99, 235, 0.08);
+            }
+            .nav-logo {
+                font-family: var(--ff-cap);
+                font-size: 1rem;
+                letter-spacing: 0.18em;
+                color: var(--navy);
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+            nav.solid .nav-logo {
+                color: var(--sky);
+            }
+            .nav-links {
+                display: flex;
+                gap: 3rem;
+                list-style: none;
+            }
+            .nav-links a {
+                text-decoration: none;
+                color: var(--text2);
+                font-size: 0.78rem;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                font-weight: 500;
+                transition: color 0.3s;
+                position: relative;
+                padding-bottom: 0.3rem;
+            }
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(90deg, var(--sky), var(--cyan));
+                border-radius: 2px;
+                transition: width 0.3s;
+            }
+            .nav-links a:hover {
+                color: var(--sky);
+            }
+            .nav-links a:hover::after {
+                width: 100%;
+            }
+
+            .hero {
+                min-height: 100vh;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                position: relative;
+                overflow: hidden;
+                background: linear-gradient(
+                    135deg,
+                    var(--navy) 0%,
+                    var(--navy2) 40%,
+                    #0f2d5a 70%,
+                    #071628 100%
+                );
+            }
+            .hero-mesh {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+            }
+            .hero-mesh::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background:
+                    radial-gradient(
+                        ellipse 70% 80% at 80% 50%,
+                        rgba(37, 99, 235, 0.35) 0%,
+                        transparent 60%
+                    ),
+                    radial-gradient(
+                        ellipse 50% 60% at 10% 80%,
+                        rgba(6, 182, 212, 0.2) 0%,
+                        transparent 55%
+                    ),
+                    radial-gradient(
+                        ellipse 40% 50% at 50% 0%,
+                        rgba(124, 58, 237, 0.15) 0%,
+                        transparent 50%
+                    );
+            }
+            .lorb {
+                position: absolute;
+                border-radius: 50%;
+                filter: blur(60px);
+                pointer-events: none;
+                animation: lorbFloat var(--d, 12s) ease-in-out infinite
+                    alternate;
+            }
+            .lorb1 {
+                width: 400px;
+                height: 400px;
+                background: radial-gradient(
+                    circle,
+                    rgba(59, 130, 246, 0.4),
+                    transparent 70%
+                );
+                top: -80px;
+                right: 10%;
+                --d: 14s;
+            }
+            .lorb2 {
+                width: 300px;
+                height: 300px;
+                background: radial-gradient(
+                    circle,
+                    rgba(6, 182, 212, 0.3),
+                    transparent 70%
+                );
+                bottom: 5%;
+                right: 35%;
+                --d: 9s;
+            }
+            .lorb3 {
+                width: 250px;
+                height: 250px;
+                background: radial-gradient(
+                    circle,
+                    rgba(245, 158, 11, 0.2),
+                    transparent 70%
+                );
+                top: 35%;
+                left: 55%;
+                --d: 17s;
+            }
+            .lorb4 {
+                width: 200px;
+                height: 200px;
+                background: radial-gradient(
+                    circle,
+                    rgba(124, 58, 237, 0.25),
+                    transparent 70%
+                );
+                top: 20%;
+                right: 5%;
+                --d: 11s;
+            }
+            @keyframes lorbFloat {
+                from {
+                    transform: translateY(0) scale(1);
+                }
+                to {
+                    transform: translateY(-35px) scale(1.1);
+                }
+            }
+
+            .hero-left {
+                padding: 11rem 4rem 6rem 6rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                position: relative;
+                z-index: 2;
+            }
+            .hero-eyebrow {
+                font-family: var(--ff-cap);
+                font-size: 0.68rem;
+                letter-spacing: 0.32em;
+                color: var(--gold-glow);
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 2.5rem;
+                opacity: 0;
+                animation: slideUp 0.9s 0.2s forwards;
+                text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+            }
+            .hero-eyebrow::before {
+                content: "";
+                width: 36px;
+                height: 1px;
+                background: linear-gradient(
+                    90deg,
+                    var(--gold-glow),
+                    transparent
+                );
+            }
+            .hero-title {
+                font-family: var(--ff-head);
+                font-size: clamp(4rem, 7vw, 7rem);
+                font-weight: 300;
+                line-height: 1;
+                color: #fff;
+                margin-bottom: 2rem;
+                opacity: 0;
+                animation: slideUp 0.9s 0.4s forwards;
+            }
+            .hero-title em {
+                font-style: italic;
+                color: var(--gold-glow);
+                display: block;
+                text-shadow: var(--glow-gold);
+            }
+            .hero-title strong {
+                font-weight: 700;
+                display: block;
+                background: linear-gradient(
+                    135deg,
+                    #fff 0%,
+                    rgba(147, 197, 253, 1) 100%
+                );
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .hero-desc {
+                font-size: 1.05rem;
+                color: rgba(255, 255, 255, 0.7);
+                max-width: 490px;
+                line-height: 1.9;
+                font-weight: 300;
+                margin-bottom: 3.5rem;
+                opacity: 0;
+                animation: slideUp 0.9s 0.6s forwards;
+            }
+            .hero-actions {
+                display: flex;
+                align-items: center;
+                gap: 2.5rem;
+                opacity: 0;
+                animation: slideUp 0.9s 0.8s forwards;
+            }
+            .btn-hero {
+                display: inline-flex;
+                align-items: center;
+                gap: 1rem;
+                text-decoration: none;
+                padding: 1.1rem 2.8rem;
+                background: linear-gradient(135deg, var(--sky), var(--cyan));
+                color: #fff;
+                font-family: var(--ff-cap);
+                font-size: 0.7rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                border-radius: 100px;
+                transition: all 0.4s;
+                box-shadow: var(--glow-blue);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            .btn-hero:hover {
+                transform: translateY(-3px) scale(1.02);
+                box-shadow:
+                    0 0 60px rgba(37, 99, 235, 0.5),
+                    0 10px 40px rgba(37, 99, 235, 0.3);
+            }
+            .btn-hero-outline {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.7rem;
+                text-decoration: none;
+                color: rgba(255, 255, 255, 0.7);
+                font-family: var(--ff-cap);
+                font-size: 0.68rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                transition: all 0.3s;
+                padding: 0.3rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            .btn-hero-outline:hover {
+                color: var(--gold-glow);
+                border-color: var(--gold-glow);
+            }
+
+            .hero-right {
+                position: relative;
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .hero-visual {
+                position: relative;
+                width: 420px;
+                height: 420px;
+            }
+            .ring-wrap {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                perspective: 600px;
+            }
+            .ring-3d {
+                width: 340px;
+                height: 340px;
+                border-radius: 50%;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                transform-style: preserve-3d;
+                animation: ring3d 20s linear infinite;
+                box-shadow: 0 0 40px rgba(37, 99, 235, 0.3);
+            }
+            .ring-3d::before {
+                content: "";
+                position: absolute;
+                inset: 22px;
+                border-radius: 50%;
+                border: 1px solid rgba(99, 179, 237, 0.2);
+            }
+            .ring-3d::after {
+                content: "";
+                position: absolute;
+                inset: 44px;
+                border-radius: 50%;
+                border: 1px solid rgba(99, 179, 237, 0.12);
+            }
+            @keyframes ring3d {
+                0% {
+                    transform: rotateX(68deg) rotateZ(0deg);
+                }
+                100% {
+                    transform: rotateX(68deg) rotateZ(360deg);
+                }
+            }
+            .hero-glow-center {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 180px;
+                height: 180px;
+                background: radial-gradient(
+                    circle,
+                    rgba(37, 99, 235, 0.5),
+                    rgba(6, 182, 212, 0.3),
+                    transparent 70%
+                );
+                border-radius: 50%;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                box-shadow:
+                    0 0 60px rgba(37, 99, 235, 0.4),
+                    inset 0 0 40px rgba(37, 99, 235, 0.2);
+            }
+            .hero-icon {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 5rem;
+                filter: drop-shadow(0 0 20px rgba(99, 179, 237, 0.6))
+                    drop-shadow(0 0 40px rgba(37, 99, 235, 0.4));
+            }
+            .orbital-dot-wrap {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                animation: orbitDot 8s linear infinite;
+            }
+            .orbital-dot {
+                width: 12px;
+                height: 12px;
+                background: var(--gold-glow);
+                border-radius: 50%;
+                position: absolute;
+                top: -6px;
+                left: -6px;
+                box-shadow:
+                    0 0 20px var(--gold-glow),
+                    0 0 40px rgba(251, 191, 36, 0.4);
+            }
+            @keyframes orbitDot {
+                0% {
+                    transform: translate(-50%, -50%) rotate(0deg)
+                        translateX(170px);
+                }
+                100% {
+                    transform: translate(-50%, -50%) rotate(360deg)
+                        translateX(170px);
+                }
+            }
+            .orbital-dot-wrap2 {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                animation: orbitDot 14s linear infinite reverse;
+            }
+            .orbital-dot2 {
+                width: 7px;
+                height: 7px;
+                background: var(--cyan);
+                border-radius: 50%;
+                position: absolute;
+                top: -3.5px;
+                left: -3.5px;
+                box-shadow:
+                    0 0 15px var(--cyan),
+                    0 0 30px rgba(6, 182, 212, 0.4);
+            }
+            .hero-badge {
+                position: absolute;
+                top: 4rem;
+                right: 3rem;
+                width: 120px;
+                height: 120px;
+                z-index: 3;
+                opacity: 0;
+                animation: fadeIn 1s 1.2s forwards;
+            }
+            .hero-badge svg {
+                width: 120px;
+                height: 120px;
+                animation: spinSlow 25s linear infinite;
+                filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.3));
+            }
+            .hero-badge-c {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                text-align: center;
+            }
+            .hero-badge-year {
+                font-family: var(--ff-head);
+                font-size: 1.6rem;
+                font-weight: 600;
+                color: var(--gold-glow);
+                line-height: 1;
+                text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+            }
+            .hero-badge-lbl {
+                font-size: 0.55rem;
+                letter-spacing: 0.15em;
+                color: rgba(255, 255, 255, 0.5);
+                text-transform: uppercase;
+            }
+            .hero-stats {
+                position: absolute;
+                bottom: 5rem;
+                right: 4rem;
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+                opacity: 0;
+                animation: fadeIn 1s 1s forwards;
+                text-align: right;
+            }
+            .hstat-n {
+                font-family: var(--ff-head);
+                font-size: 3rem;
+                font-weight: 600;
+                color: #fff;
+                line-height: 1;
+                display: block;
+                text-shadow: 0 0 30px rgba(99, 179, 237, 0.4);
+            }
+            .hstat-l {
+                font-size: 0.65rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.4);
+            }
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(32px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+            @keyframes spinSlow {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .marquee-strip {
+                background: var(--navy);
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                padding: 2.5rem 0;
+                overflow: hidden;
+                position: relative;
+                z-index: 1;
+            }
+            .marquee-inner {
+                display: flex;
+                gap: 5rem;
+                align-items: center;
+                animation: marquee 28s linear infinite;
+                white-space: nowrap;
+            }
+            .marquee-item {
+                font-family: var(--ff-head);
+                font-size: 1.4rem;
+                font-weight: 300;
+                color: rgba(255, 255, 255, 0.35);
+                display: flex;
+                align-items: center;
+                gap: 2.5rem;
+                flex-shrink: 0;
+            }
+            .marquee-item span {
+                font-size: 1rem;
+                background: linear-gradient(135deg, var(--sky), var(--cyan));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            @keyframes marquee {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+
+            .stag {
+                font-family: var(--ff-cap);
+                font-size: 0.65rem;
+                letter-spacing: 0.3em;
+                text-transform: uppercase;
+                color: var(--sky);
+                display: flex;
+                align-items: center;
+                gap: 0.9rem;
+                margin-bottom: 2rem;
+            }
+            .stag::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: linear-gradient(90deg, var(--border2), transparent);
+            }
+
+            .about {
+                padding: 10rem 6rem;
+                background: var(--pearl);
+                display: grid;
+                grid-template-columns: 1fr 1.3fr;
+                gap: 9rem;
+                align-items: start;
+                position: relative;
+                overflow: hidden;
+            }
+            .about::before {
+                content: "";
+                position: absolute;
+                top: -200px;
+                right: -200px;
+                width: 700px;
+                height: 700px;
+                background: radial-gradient(
+                    circle,
+                    rgba(37, 99, 235, 0.06),
+                    transparent 65%
+                );
+                pointer-events: none;
+            }
+            .about::after {
+                content: "";
+                position: absolute;
+                bottom: -100px;
+                left: -100px;
+                width: 400px;
+                height: 400px;
+                background: radial-gradient(
+                    circle,
+                    rgba(6, 182, 212, 0.05),
+                    transparent 65%
+                );
+                pointer-events: none;
+            }
+            .about-left {
+                position: sticky;
+                top: 8rem;
+            }
+            .about-h {
+                font-family: var(--ff-head);
+                font-size: clamp(2.8rem, 4vw, 4.8rem);
+                font-weight: 300;
+                line-height: 1.05;
+                color: var(--navy);
+                margin-bottom: 2.5rem;
+            }
+            .about-h em {
+                font-style: italic;
+                color: var(--sky);
+                display: block;
+            }
+            .portrait-card {
+                width: 100%;
+                max-width: 300px;
+                aspect-ratio: 3/4;
+                perspective: 1000px;
+                margin-top: 2rem;
+            }
+            .portrait-card-inner {
+                width: 100%;
+                height: 100%;
+                transform-style: preserve-3d;
+                transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                position: relative;
+            }
+            .portrait-face {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, var(--light), var(--soft));
+                border: 1px solid var(--border2);
+                border-radius: 8px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 1rem;
+                overflow: hidden;
+                box-shadow: var(--glow-sm);
+            }
+            .portrait-face::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    135deg,
+                    rgba(37, 99, 235, 0.04),
+                    rgba(6, 182, 212, 0.04)
+                );
+            }
+            .portrait-face::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, var(--sky), var(--cyan));
+            }
+            .portrait-placeholder-icon {
+                font-size: 5rem;
+                opacity: 0.2;
+            }
+            .portrait-placeholder-text {
+                font-family: var(--ff-cap);
+                font-size: 0.55rem;
+                letter-spacing: 0.3em;
+                color: var(--muted);
+                text-transform: uppercase;
+            }
+            .portrait-shadow {
+                position: absolute;
+                bottom: -20px;
+                left: 10%;
+                right: 10%;
+                height: 40px;
+                background: radial-gradient(
+                    ellipse,
+                    rgba(37, 99, 235, 0.15),
+                    transparent 70%
+                );
+                filter: blur(12px);
+                transition: all 0.4s;
+            }
+            .portrait-card:hover .portrait-card-inner {
+                transform: rotateY(5deg) rotateX(-3deg);
+            }
+            .portrait-card:hover .portrait-shadow {
+                bottom: -28px;
+                opacity: 0.7;
+            }
+            .about-lead {
+                font-family: var(--ff-head);
+                font-size: 1.55rem;
+                font-weight: 400;
+                line-height: 1.6;
+                color: var(--navy);
+                margin-bottom: 3rem;
+                padding-bottom: 3rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .about-body {
+                font-size: 0.97rem;
+                color: var(--text2);
+                line-height: 1.95;
+                font-weight: 300;
+                margin-bottom: 1.8rem;
+            }
+            .quote-block {
+                margin: 3rem 0;
+                padding: 2.5rem 3rem;
+                position: relative;
+                background: linear-gradient(
+                    135deg,
+                    rgba(37, 99, 235, 0.05),
+                    rgba(6, 182, 212, 0.03)
+                );
+                border: 1px solid var(--border2);
+                border-left: 4px solid var(--sky);
+                border-radius: 8px;
+                transform: perspective(600px) rotateX(1deg);
+                transition: transform 0.4s;
+                box-shadow: 0 10px 40px rgba(37, 99, 235, 0.08);
+            }
+            .quote-block:hover {
+                transform: perspective(600px) rotateX(0deg) translateY(-4px);
+                box-shadow: 0 20px 60px rgba(37, 99, 235, 0.12);
+            }
+            .quote-block p {
+                font-family: var(--ff-head);
+                font-size: 1.3rem;
+                font-style: italic;
+                font-weight: 300;
+                color: var(--blue);
+                line-height: 1.65;
+            }
+            .quote-block::before {
+                content: '"';
+                position: absolute;
+                top: -1.5rem;
+                left: 2rem;
+                font-family: var(--ff-head);
+                font-size: 8rem;
+                color: var(--sky);
+                opacity: 0.1;
+                line-height: 1;
+            }
+            .about-stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+                margin-top: 3rem;
+            }
+            .stat-card {
+                padding: 2rem 1.5rem;
+                background: var(--white);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                text-align: center;
+                transition: all 0.4s;
+                cursor: default;
+                box-shadow: 0 4px 20px rgba(37, 99, 235, 0.06);
+            }
+            .stat-card:hover {
+                border-color: var(--sky-light);
+                transform: translateY(-6px);
+                box-shadow:
+                    0 20px 50px rgba(37, 99, 235, 0.14),
+                    var(--glow-blue);
+            }
+            .stat-n {
+                font-family: var(--ff-head);
+                font-size: 2.8rem;
+                font-weight: 600;
+                background: linear-gradient(135deg, var(--navy), var(--sky));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                display: block;
+                line-height: 1;
+                margin-bottom: 0.4rem;
+            }
+            .stat-l {
+                font-size: 0.72rem;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+            }
+
+            .services {
+                background: var(--white);
+                padding: 8rem 6rem;
+                position: relative;
+            }
+            .services::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(37, 99, 235, 0.2),
+                    transparent
+                );
+            }
+            .services-header {
+                margin-bottom: 4rem;
+            }
+            .services-h {
+                font-family: var(--ff-head);
+                font-size: clamp(3rem, 5vw, 4.5rem);
+                font-weight: 300;
+                line-height: 1;
+                color: var(--navy);
+                margin-bottom: 0.5rem;
+            }
+            .services-h em {
+                font-style: italic;
+                background: linear-gradient(135deg, var(--sky), var(--cyan));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .services-sub {
+                font-size: 0.97rem;
+                color: var(--muted);
+                line-height: 1.9;
+                font-weight: 300;
+                max-width: 600px;
+                margin-top: 1rem;
+            }
+
+            .domain-cards {
+                display: flex;
+                flex-direction: column;
+            }
+            .domain-card {
+                display: grid;
+                grid-template-columns: 1fr 440px;
+                gap: 4rem;
+                align-items: center;
+                padding: 4rem 0;
+                border-bottom: 1px solid rgba(37, 99, 235, 0.09);
+                transition: all 0.4s;
+                position: relative;
+                cursor: default;
+            }
+            .domain-card:first-child {
+                border-top: 1px solid rgba(37, 99, 235, 0.09);
+            }
+            .domain-card::before {
+                content: "";
+                position: absolute;
+                inset: 0 -6rem;
+                background: var(--pearl);
+                opacity: 0;
+                transition: opacity 0.4s;
+                z-index: 0;
+                border-radius: 20px;
+                pointer-events: none;
+            }
+            .domain-card:hover::before {
+                opacity: 1;
+            }
+            .dc-text {
+                position: relative;
+                z-index: 1;
+            }
+            .dc-meta {
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+                margin-bottom: 1rem;
+            }
+            .dc-featured {
+                font-size: 0.82rem;
+                color: var(--muted);
+            }
+            .dc-sep {
+                color: var(--muted);
+                opacity: 0.5;
+                font-size: 0.8rem;
+            }
+            .dc-cat {
+                font-family: var(--ff-cap);
+                font-size: 0.65rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                font-weight: 600;
+            }
+            .dc-title {
+                font-family: var(--ff-head);
+                font-size: clamp(2rem, 3vw, 2.8rem);
+                font-weight: 400;
+                line-height: 1.1;
+                color: var(--navy);
+                margin-bottom: 1rem;
+                transition: color 0.3s;
+            }
+            .dc-body {
+                font-size: 0.93rem;
+                color: var(--muted);
+                line-height: 1.9;
+                font-weight: 300;
+                margin-bottom: 1.5rem;
+                max-width: 500px;
+            }
+            .dc-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-bottom: 1.8rem;
+            }
+            .dc-tag {
+                padding: 0.3rem 0.85rem;
+                border: 1px solid rgba(37, 99, 235, 0.15);
+                color: var(--text2);
+                font-size: 0.72rem;
+                border-radius: 100px;
+                background: var(--white);
+                transition: all 0.3s;
+            }
+            .domain-card:hover .dc-tag {
+                background: var(--light);
+                border-color: rgba(37, 99, 235, 0.2);
+            }
+            .dc-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.6rem;
+                padding: 0.65rem 1.6rem;
+                border: 1px solid rgba(0, 0, 0, 0.15);
+                border-radius: 100px;
+                font-size: 0.85rem;
+                font-weight: 500;
+                color: var(--text);
+                text-decoration: none;
+                transition: all 0.35s;
+                background: var(--white);
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            }
+            .dc-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(37, 99, 235, 0.18);
+            }
+            .dc-img-wrap {
+                position: relative;
+                z-index: 1;
+                border-radius: 16px;
+                overflow: hidden;
+                aspect-ratio: 16/10;
+                box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+                transition: all 0.5s;
+            }
+            .domain-card:hover .dc-img-wrap {
+                box-shadow: 0 16px 50px rgba(0, 0, 0, 0.15);
+                transform: translateY(-4px) scale(1.01);
+            }
+            .dc-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                display: block;
+            }
+            .domain-card:hover .dc-img {
+                transform: scale(1.05);
+            }
+            .dc-tint {
+                position: absolute;
+                inset: 0;
+                opacity: 0.28;
+                mix-blend-mode: multiply;
+                transition: opacity 0.4s;
+                pointer-events: none;
+            }
+            .domain-card:hover .dc-tint {
+                opacity: 0.15;
+            }
+            .dc-1 .dc-cat {
+                color: var(--sky);
+            }
+            .dc-1 .dc-tint {
+                background: linear-gradient(135deg, #1e40af, #06b6d4);
+            }
+            .dc-1 .dc-btn:hover {
+                background: var(--sky);
+                color: #fff;
+                border-color: var(--sky);
+                box-shadow: var(--glow-blue);
+            }
+            .dc-1.domain-card:hover .dc-title {
+                color: var(--sky);
+            }
+            .dc-2 .dc-cat {
+                color: var(--emerald);
+            }
+            .dc-2 .dc-tint {
+                background: linear-gradient(135deg, #065f46, #10b981);
+            }
+            .dc-2 .dc-btn:hover {
+                background: var(--emerald);
+                color: #fff;
+                border-color: var(--emerald);
+                box-shadow: 0 0 25px rgba(5, 150, 105, 0.3);
+            }
+            .dc-2.domain-card:hover .dc-title {
+                color: var(--emerald);
+            }
+            .dc-3 .dc-cat {
+                color: var(--violet);
+            }
+            .dc-3 .dc-tint {
+                background: linear-gradient(135deg, #4338ca, #7c3aed);
+            }
+            .dc-3 .dc-btn:hover {
+                background: var(--violet);
+                color: #fff;
+                border-color: var(--violet);
+                box-shadow: 0 0 25px rgba(124, 58, 237, 0.3);
+            }
+            .dc-3.domain-card:hover .dc-title {
+                color: var(--violet);
+            }
+            .dc-4 .dc-cat {
+                color: var(--gold);
+            }
+            .dc-4 .dc-tint {
+                background: linear-gradient(135deg, #92400e, #f59e0b);
+            }
+            .dc-4 .dc-btn:hover {
+                background: var(--gold);
+                color: #fff;
+                border-color: var(--gold);
+                box-shadow: 0 0 25px rgba(217, 119, 6, 0.3);
+            }
+            .dc-4.domain-card:hover .dc-title {
+                color: var(--gold);
+            }
+            .dc-5 .dc-cat {
+                color: #0284c7;
+            }
+            .dc-5 .dc-tint {
+                background: linear-gradient(135deg, #0c4a6e, #0ea5e9);
+            }
+            .dc-5 .dc-btn:hover {
+                background: #0284c7;
+                color: #fff;
+                border-color: #0284c7;
+                box-shadow: 0 0 25px rgba(2, 132, 199, 0.3);
+            }
+            .dc-5.domain-card:hover .dc-title {
+                color: #0284c7;
+            }
+            .dc-6 .dc-cat {
+                color: var(--violet);
+            }
+            .dc-6 .dc-tint {
+                background: linear-gradient(135deg, #4c1d95, #8b5cf6);
+            }
+            .dc-6 .dc-btn:hover {
+                background: var(--violet);
+                color: #fff;
+                border-color: var(--violet);
+                box-shadow: 0 0 25px rgba(124, 58, 237, 0.3);
+            }
+            .dc-6.domain-card:hover .dc-title {
+                color: var(--violet);
+            }
+
+            .contact {
+                padding: 10rem 6rem;
+                background: var(--pearl);
+                display: grid;
+                grid-template-columns: 1fr 1.2fr;
+                gap: 8rem;
+                align-items: start;
+                position: relative;
+                overflow: hidden;
+            }
+            .contact::before {
+                content: "";
+                position: absolute;
+                bottom: -100px;
+                right: -100px;
+                width: 600px;
+                height: 600px;
+                background: radial-gradient(
+                    circle,
+                    rgba(37, 99, 235, 0.06),
+                    transparent 65%
+                );
+                pointer-events: none;
+            }
+            .contact-h {
+                font-family: var(--ff-head);
+                font-size: clamp(2.5rem, 4vw, 4.2rem);
+                font-weight: 300;
+                line-height: 1.1;
+                color: var(--navy);
+                margin-bottom: 1.5rem;
+            }
+            .contact-h em {
+                font-style: italic;
+                background: linear-gradient(135deg, var(--sky), var(--cyan));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .contact-sub {
+                font-size: 0.95rem;
+                color: var(--muted);
+                line-height: 1.9;
+                font-weight: 300;
+                margin-bottom: 4rem;
+            }
+            .icard {
+                padding: 1.8rem 2.2rem;
+                border: 1px solid var(--border);
+                background: var(--white);
+                display: flex;
+                gap: 1.5rem;
+                align-items: flex-start;
+                margin-bottom: 1.5rem;
+                transition: all 0.4s;
+                cursor: default;
+                border-radius: 12px;
+                box-shadow: 0 2px 15px rgba(37, 99, 235, 0.06);
+            }
+            .icard:hover {
+                border-color: var(--sky-light);
+                transform: translateX(6px);
+                box-shadow: 0 10px 40px rgba(37, 99, 235, 0.12);
+            }
+            .icard-icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                background: linear-gradient(135deg, var(--sky), var(--cyan));
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.1rem;
+                flex-shrink: 0;
+                box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+            }
+            .icard-label {
+                font-family: var(--ff-cap);
+                font-size: 0.62rem;
+                letter-spacing: 0.25em;
+                color: var(--sky);
+                margin-bottom: 0.4rem;
+            }
+            .icard-value {
+                color: var(--text2);
+                font-size: 0.93rem;
+                line-height: 1.65;
+            }
+            .form-wrap {
+                background: var(--white);
+                border: 1px solid var(--border);
+                padding: 4rem;
+                border-radius: 16px;
+                position: relative;
+                overflow: hidden;
+                box-shadow:
+                    0 20px 60px rgba(37, 99, 235, 0.1),
+                    0 2px 30px rgba(37, 99, 235, 0.08);
+            }
+            .form-wrap::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(
+                    90deg,
+                    var(--sky),
+                    var(--cyan),
+                    var(--sky)
+                );
+            }
+            .form-title {
+                font-family: var(--ff-head);
+                font-size: 2rem;
+                font-weight: 300;
+                color: var(--navy);
+                margin-bottom: 2.5rem;
+            }
+            .form-title em {
+                font-style: italic;
+                background: linear-gradient(135deg, var(--sky), var(--cyan));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .frow {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+            .fg {
+                margin-bottom: 1.5rem;
+            }
+            .fg label {
+                display: block;
+                font-size: 0.66rem;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                color: var(--sky);
+                margin-bottom: 0.8rem;
+                font-weight: 600;
+            }
+            .fg input,
+            .fg select,
+            .fg textarea {
+                width: 100%;
+                background: var(--light);
+                border: 1.5px solid var(--border);
+                padding: 1rem 1.2rem;
+                color: var(--text);
+                font-family: var(--ff-body);
+                font-size: 0.95rem;
+                border-radius: 10px;
+                transition: all 0.35s;
+                appearance: none;
+            }
+            .fg input:focus,
+            .fg select:focus,
+            .fg textarea:focus {
+                outline: none;
+                border-color: var(--sky);
+                background: var(--white);
+                box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            }
+            .fg input::placeholder,
+            .fg textarea::placeholder {
+                color: var(--muted);
+            }
+            .fg select option {
+                background: var(--white);
+            }
+            .fg textarea {
+                resize: vertical;
+                min-height: 130px;
+            }
+            .btn-send {
+                width: 100%;
+                padding: 1.2rem;
+                background: linear-gradient(135deg, var(--sky), var(--cyan));
+                color: #fff;
+                border: none;
+                cursor: pointer;
+                font-family: var(--ff-cap);
+                font-size: 0.75rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                font-weight: 600;
+                border-radius: 10px;
+                transition: all 0.4s;
+                margin-top: 0.5rem;
+                box-shadow: var(--glow-blue);
+            }
+            .btn-send:hover {
+                transform: translateY(-2px);
+                box-shadow:
+                    0 0 50px rgba(37, 99, 235, 0.4),
+                    0 15px 40px rgba(37, 99, 235, 0.25);
+            }
+            .btn-send span {
+                position: relative;
+                z-index: 1;
+            }
+
+            footer {
+                background: var(--navy);
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+                padding: 6rem 6rem 3rem;
+                position: relative;
+                overflow: hidden;
+            }
+            footer::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(37, 99, 235, 0.5),
+                    rgba(6, 182, 212, 0.5),
+                    transparent
+                );
+            }
+            .footer-top {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+                gap: 4rem;
+                margin-bottom: 5rem;
+                position: relative;
+                z-index: 1;
+            }
+            .footer-brand h3 {
+                font-family: var(--ff-head);
+                font-size: 2.4rem;
+                font-weight: 400;
+                background: linear-gradient(
+                    135deg,
+                    var(--gold-glow),
+                    var(--gold-bright)
+                );
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 1.2rem;
+            }
+            .footer-brand p {
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.45);
+                line-height: 1.8;
+                font-weight: 300;
+            }
+            .fc h4 {
+                font-family: var(--ff-cap);
+                font-size: 0.63rem;
+                letter-spacing: 0.28em;
+                text-transform: uppercase;
+                background: linear-gradient(90deg, var(--sky), var(--cyan));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 1.8rem;
+            }
+            .fc ul {
+                list-style: none;
+            }
+            .fc ul li {
+                margin-bottom: 0.9rem;
+            }
+            .fc ul a {
+                color: rgba(255, 255, 255, 0.4);
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: all 0.3s;
+            }
+            .fc ul a:hover {
+                color: var(--sky);
+                padding-left: 0.4rem;
+            }
+            .fc ul li:not(:has(a)) {
+                color: rgba(255, 255, 255, 0.4);
+                font-size: 0.9rem;
+            }
+            .footer-bottom {
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+                padding-top: 2.5rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+                position: relative;
+                z-index: 1;
+            }
+            .footer-copy {
+                color: rgba(255, 255, 255, 0.3);
+                font-size: 0.82rem;
+            }
+            .footer-rule {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                font-family: var(--ff-cap);
+                font-size: 0.6rem;
+                letter-spacing: 0.2em;
+                background: linear-gradient(90deg, var(--sky), var(--cyan));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .footer-rule::before {
+                content: "";
+                width: 30px;
+                height: 1px;
+                background: linear-gradient(90deg, var(--sky), var(--cyan));
+            }
+            .footer-glow {
+                position: absolute;
+                bottom: -200px;
+                right: -200px;
+                width: 600px;
+                height: 600px;
+                background: radial-gradient(
+                    circle,
+                    rgba(37, 99, 235, 0.08),
+                    transparent 65%
+                );
+                pointer-events: none;
+            }
+
+            .modal {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(10, 22, 40, 0.85);
+                backdrop-filter: blur(14px);
+                z-index: 9000;
+                align-items: center;
+                justify-content: center;
+            }
+            .modal.active {
+                display: flex;
+            }
+            .modal-box {
+                background: var(--white);
+                border: 1px solid var(--border2);
+                padding: 4.5rem;
+                max-width: 480px;
+                width: 90%;
+                text-align: center;
+                border-radius: 20px;
+                animation: modalPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+                box-shadow:
+                    0 40px 100px rgba(37, 99, 235, 0.2),
+                    var(--glow-blue);
+                position: relative;
+                overflow: hidden;
+            }
+            .modal-box::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, var(--sky), var(--cyan));
+            }
+            @keyframes modalPop {
+                from {
+                    opacity: 0;
+                    transform: scale(0.85) translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1) translateY(0);
+                }
+            }
+            .modal-icon {
+                font-size: 3.5rem;
+                margin-bottom: 1.5rem;
+                display: block;
+            }
+            .modal-box h3 {
+                font-family: var(--ff-head);
+                font-size: 2.2rem;
+                font-weight: 400;
+                background: linear-gradient(135deg, var(--navy), var(--sky));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 1rem;
+            }
+            .modal-box p {
+                color: var(--text2);
+                font-size: 0.95rem;
+                line-height: 1.8;
+                margin-bottom: 2.5rem;
+            }
+            .btn-close-modal {
+                padding: 0.9rem 3rem;
+                background: linear-gradient(135deg, var(--sky), var(--cyan));
+                color: #fff;
+                border: none;
+                cursor: pointer;
+                font-family: var(--ff-cap);
+                font-size: 0.7rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                border-radius: 100px;
+                transition: all 0.3s;
+                box-shadow: var(--glow-blue);
+            }
+            .btn-close-modal:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 0 40px rgba(37, 99, 235, 0.4);
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(50px);
+                transition:
+                    opacity 0.9s ease,
+                    transform 0.9s ease;
+            }
+            .reveal.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            .reveal-left {
+                opacity: 0;
+                transform: translateX(-50px);
+                transition:
+                    opacity 0.9s ease,
+                    transform 0.9s ease;
+            }
+            .reveal-left.visible {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            .reveal-right {
+                opacity: 0;
+                transform: translateX(50px);
+                transition:
+                    opacity 0.9s ease,
+                    transform 0.9s ease;
+            }
+            .reveal-right.visible {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            .reveal-scale {
+                opacity: 0;
+                transform: scale(0.92);
+                transition:
+                    opacity 0.9s ease,
+                    transform 0.9s ease;
+            }
+            .reveal-scale.visible {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            @media (max-width: 1100px) {
+                .hero {
+                    grid-template-columns: 1fr;
+                }
+                .hero-right {
+                    display: none;
+                }
+                .about {
+                    grid-template-columns: 1fr;
+                    gap: 4rem;
+                }
+                .about-left {
+                    position: relative;
+                    top: auto;
+                }
+                .domain-card {
+                    grid-template-columns: 1fr;
+                    gap: 2rem;
+                }
+                .dc-img-wrap {
+                    aspect-ratio: 16/9;
+                }
+                .contact {
+                    grid-template-columns: 1fr;
+                    gap: 4rem;
+                }
+                .footer-top {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 3rem;
+                }
+            }
+            @media (max-width: 768px) {
+                nav,
+                nav.solid {
+                    padding-left: 2rem;
+                    padding-right: 2rem;
+                }
+                .hero-left {
+                    padding: 9rem 2rem 4rem;
+                }
+                .about,
+                .contact,
+                footer {
+                    padding-left: 2rem;
+                    padding-right: 2rem;
+                }
+                .services {
+                    padding: 5rem 2rem;
+                }
+                .frow {
+                    grid-template-columns: 1fr;
+                }
+                .footer-top {
+                    grid-template-columns: 1fr;
+                }
+                .footer-bottom {
+                    flex-direction: column;
+                    text-align: center;
+                }
+                .form-wrap {
+                    padding: 2.5rem 2rem;
+                }
+                .about-stats {
+                    grid-template-columns: 1fr 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="particles"></canvas>
+
+        <nav id="navbar">
+            <a class="nav-logo" href="#accueil">Me TAWET</a>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#about">À Propos</a></li>
+                <li><a href="#services">Compétences</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <section class="hero" id="accueil">
+            <div class="hero-mesh"></div>
+            <div class="lorb lorb1"></div>
+            <div class="lorb lorb2"></div>
+            <div class="lorb lorb3"></div>
+            <div class="lorb lorb4"></div>
+            <div class="hero-left">
+                <div class="hero-eyebrow">
+                    Barreau du Cameroun &nbsp;·&nbsp; Est Cameroun
+                </div>
+                <h1 class="hero-title">
+                    Cabinet<em>Maître</em><strong>TAWET</strong>
+                </h1>
+                <p class="hero-desc">
+                    Avocate dévouée depuis plus de vingt ans à Bertoua.
+                    Expertise, rigueur et engagement au service de vos droits et
+                    de vos intérêts, à chaque étape de votre parcours juridique.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-hero">Prendre rendez-vous</a>
+                    <a href="#services" class="btn-hero-outline"
+                        >Nos compétences →</a
+                    >
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-visual">
+                    <div class="ring-wrap"><div class="ring-3d"></div></div>
+                    <div class="hero-glow-center"></div>
+                    <div class="hero-icon">⚖</div>
+                    <div class="orbital-dot-wrap">
+                        <div class="orbital-dot"></div>
+                    </div>
+                    <div class="orbital-dot-wrap2">
+                        <div class="orbital-dot2"></div>
+                    </div>
+                </div>
+                <div class="hero-badge">
+                    <svg viewBox="0 0 120 120">
+                        <defs>
+                            <path
+                                id="br"
+                                d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"
+                            />
+                        </defs>
+                        <text
+                            fill="rgba(251,191,36,0.65)"
+                            font-size="8"
+                            font-family="Cinzel,serif"
+                            letter-spacing="2.5"
+                        >
+                            <textPath href="#br">
+                                AVOCATE AU BARREAU DU CAMEROUN ·
+                            </textPath>
+                        </text>
+                    </svg>
+                    <div class="hero-badge-c">
+                        <div class="hero-badge-year">2003</div>
+                        <div class="hero-badge-lbl">Serment</div>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <span class="hstat-n">20+</span
+                        ><span class="hstat-l">Années d'expertise</span>
+                    </div>
+                    <div>
+                        <span class="hstat-n">6</span
+                        ><span class="hstat-l">Domaines du droit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee-strip">
+            <div class="marquee-inner">
+                <div class="marquee-item">Droit Civil <span>·</span></div>
+                <div class="marquee-item">
+                    Droit de la Famille <span>·</span>
+                </div>
+                <div class="marquee-item">
+                    Droit des Affaires <span>·</span>
+                </div>
+                <div class="marquee-item">Droit Immobilier <span>·</span></div>
+                <div class="marquee-item">Droit du Travail <span>·</span></div>
+                <div class="marquee-item">Droit Pénal <span>·</span></div>
+                <div class="marquee-item">Droit Civil <span>·</span></div>
+                <div class="marquee-item">
+                    Droit de la Famille <span>·</span>
+                </div>
+                <div class="marquee-item">
+                    Droit des Affaires <span>·</span>
+                </div>
+                <div class="marquee-item">Droit Immobilier <span>·</span></div>
+                <div class="marquee-item">Droit du Travail <span>·</span></div>
+                <div class="marquee-item">Droit Pénal <span>·</span></div>
+            </div>
+        </div>
+
+        <section class="about" id="about">
+            <div class="about-left reveal-left">
+                <div class="stag">À Propos</div>
+                <h2 class="about-h">
+                    Maître<br />NGO DIYANI J.<br /><em>épouse TAWET</em>
+                </h2>
+                <div class="portrait-card" id="portraitCard">
+                    <div class="portrait-card-inner">
+                        <div class="portrait-face">
+                            <div class="portrait-placeholder-icon">👤</div>
+                            <div class="portrait-placeholder-text">
+                                Photo à ajouter
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portrait-shadow"></div>
+                </div>
+            </div>
+            <div class="reveal-right">
+                <p class="about-lead">
+                    Avocate inscrite au Barreau du Cameroun, j'exerce avec
+                    passion et rigueur depuis ma prestation de serment le 5
+                    décembre 2003 — basée à Bertoua, région de l'Est du
+                    Cameroun.
+                </p>
+                <p class="about-body">
+                    Mon approche repose sur l'écoute attentive, l'analyse
+                    approfondie de chaque situation et la recherche de solutions
+                    juridiques adaptées. Que ce soit pour un conseil, une
+                    médiation ou une représentation en justice, je m'engage à
+                    défendre vos intérêts avec professionnalisme et
+                    détermination.
+                </p>
+                <p class="about-body">
+                    Fort d'une expérience bâtie au fil des années auprès des
+                    particuliers comme des entreprises, mon cabinet vous offre
+                    un accompagnement sur mesure, ancré dans les réalités
+                    juridiques camerounaises.
+                </p>
+                <div class="quote-block reveal">
+                    <p>
+                        Chaque dossier mérite une attention particulière. Je
+                        m'engage à vous accompagner avec transparence,
+                        efficacité et dans le respect des règles déontologiques
+                        de la profession.
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card reveal-scale">
+                        <span class="stat-n">20+</span
+                        ><span class="stat-l">Ans d'expérience</span>
+                    </div>
+                    <div
+                        class="stat-card reveal-scale"
+                        style="transition-delay: 0.1s"
+                    >
+                        <span class="stat-n">2003</span
+                        ><span class="stat-l">Serment</span>
+                    </div>
+                    <div
+                        class="stat-card reveal-scale"
+                        style="transition-delay: 0.2s"
+                    >
+                        <span class="stat-n">Est</span
+                        ><span class="stat-l">Cameroun</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <div class="services-header reveal">
+                <div class="stag">Expertises</div>
+                <h2 class="services-h">Domaines de <em>Compétence</em></h2>
+                <p class="services-sub">
+                    Un accompagnement juridique complet dans chaque domaine du
+                    droit, avec la rigueur et l'engagement qui me caractérisent
+                    depuis plus de deux décennies au sein du Barreau du
+                    Cameroun.
+                </p>
+            </div>
+            <div class="domain-cards">
+                <div class="domain-card dc-1 reveal">
+                    <div class="dc-text">
+                        <div class="dc-meta">
+                            <span class="dc-featured">Expertise juridique</span
+                            ><span class="dc-sep">·</span
+                            ><span class="dc-cat">Droit Civil</span>
+                        </div>
+                        <h3 class="dc-title">Droit Civil</h3>
+                        <p class="dc-body">
+                            Conseil et représentation dans tous les aspects du
+                            droit civil. Contrats, responsabilité, droits des
+                            biens et litiges — je vous accompagne à chaque étape
+                            avec rigueur et précision.
+                        </p>
+                        <div class="dc-tags">
+                            <span class="dc-tag">Contrats & obligations</span
+                            ><span class="dc-tag">Responsabilité civile</span
+                            ><span class="dc-tag">Droits des biens</span
+                            ><span class="dc-tag">Litiges civils</span>
+                        </div>
+                        <a href="#contact" class="dc-btn"
+                            >Prendre rendez-vous</a
+                        >
+                    </div>
+                    <div class="dc-img-wrap">
+                        <img
+                            class="dc-img"
+                            src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&q=80&fit=crop"
+                            alt="Droit Civil"
+                        />
+                        <div class="dc-tint"></div>
+                    </div>
+                </div>
+
+                <div class="domain-card dc-2 reveal">
+                    <div class="dc-text">
+                        <div class="dc-meta">
+                            <span class="dc-featured">Expertise juridique</span
+                            ><span class="dc-sep">·</span
+                            ><span class="dc-cat">Droit de la Famille</span>
+                        </div>
+                        <h3 class="dc-title">Droit de la Famille</h3>
+                        <p class="dc-body">
+                            Accompagnement sensible et professionnel dans les
+                            moments importants de votre vie familiale. Divorce,
+                            garde d'enfants, successions — je vous guide avec
+                            humanité et expertise.
+                        </p>
+                        <div class="dc-tags">
+                            <span class="dc-tag">Divorce & séparation</span
+                            ><span class="dc-tag">Garde d'enfants</span
+                            ><span class="dc-tag">Pension alimentaire</span
+                            ><span class="dc-tag">Successions</span>
+                        </div>
+                        <a href="#contact" class="dc-btn"
+                            >Prendre rendez-vous</a
+                        >
+                    </div>
+                    <div class="dc-img-wrap">
+                        <img
+                            class="dc-img"
+                            src="https://images.unsplash.com/photo-1511895426328-dc8714191011?w=900&q=80&fit=crop"
+                            alt="Droit de la Famille"
+                        />
+                        <div class="dc-tint"></div>
+                    </div>
+                </div>
+
+                <div class="domain-card dc-3 reveal">
+                    <div class="dc-text">
+                        <div class="dc-meta">
+                            <span class="dc-featured">Expertise juridique</span
+                            ><span class="dc-sep">·</span
+                            ><span class="dc-cat">Droit des Affaires</span>
+                        </div>
+                        <h3 class="dc-title">Droit des Affaires</h3>
+                        <p class="dc-body">
+                            Conseil juridique stratégique pour les entreprises
+                            et les entrepreneurs. De la création d'entreprise à
+                            la gestion des litiges commerciaux, je sécurise
+                            chaque étape de votre activité.
+                        </p>
+                        <div class="dc-tags">
+                            <span class="dc-tag">Création d'entreprises</span
+                            ><span class="dc-tag">Contrats commerciaux</span
+                            ><span class="dc-tag">Droit des sociétés</span
+                            ><span class="dc-tag">Contentieux commercial</span>
+                        </div>
+                        <a href="#contact" class="dc-btn"
+                            >Prendre rendez-vous</a
+                        >
+                    </div>
+                    <div class="dc-img-wrap">
+                        <img
+                            class="dc-img"
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&fit=crop&crop=faces"
+                            alt="Droit des Affaires"
+                        />
+                        <div class="dc-tint"></div>
+                    </div>
+                </div>
+
+                <div class="domain-card dc-4 reveal">
+                    <div class="dc-text">
+                        <div class="dc-meta">
+                            <span class="dc-featured">Expertise juridique</span
+                            ><span class="dc-sep">·</span
+                            ><span class="dc-cat">Droit Immobilier</span>
+                        </div>
+                        <h3 class="dc-title">Droit Immobilier</h3>
+                        <p class="dc-body">
+                            Sécurisation de vos transactions immobilières et
+                            résolution de vos litiges fonciers. J'apporte une
+                            expertise précieuse pour protéger et valoriser votre
+                            patrimoine immobilier.
+                        </p>
+                        <div class="dc-tags">
+                            <span class="dc-tag">Vente & acquisition</span
+                            ><span class="dc-tag">Baux & locations</span
+                            ><span class="dc-tag">Litiges fonciers</span
+                            ><span class="dc-tag"
+                                >Droit de la construction</span
+                            >
+                        </div>
+                        <a href="#contact" class="dc-btn"
+                            >Prendre rendez-vous</a
+                        >
+                    </div>
+                    <div class="dc-img-wrap">
+                        <img
+                            class="dc-img"
+                            src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900&q=80&fit=crop"
+                            alt="Droit Immobilier"
+                        />
+                        <div class="dc-tint"></div>
+                    </div>
+                </div>
+
+                <div class="domain-card dc-5 reveal">
+                    <div class="dc-text">
+                        <div class="dc-meta">
+                            <span class="dc-featured">Expertise juridique</span
+                            ><span class="dc-sep">·</span
+                            ><span class="dc-cat">Droit du Travail</span>
+                        </div>
+                        <h3 class="dc-title">Droit du Travail</h3>
+                        <p class="dc-body">
+                            Défense des droits des employeurs et des salariés
+                            dans les relations professionnelles. Je vous assiste
+                            pour résoudre les conflits et faire respecter vos
+                            droits devant les juridictions compétentes.
+                        </p>
+                        <div class="dc-tags">
+                            <span class="dc-tag">Contrats de travail</span
+                            ><span class="dc-tag">Licenciements</span
+                            ><span class="dc-tag">Prud'hommes</span
+                            ><span class="dc-tag"
+                                >Harcèlement & discrimination</span
+                            >
+                        </div>
+                        <a href="#contact" class="dc-btn"
+                            >Prendre rendez-vous</a
+                        >
+                    </div>
+                    <div class="dc-img-wrap">
+                        <img
+                            class="dc-img"
+                            src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=900&q=80&fit=crop"
+                            alt="Droit du Travail"
+                        />
+                        <div class="dc-tint"></div>
+                    </div>
+                </div>
+
+                <div class="domain-card dc-6 reveal">
+                    <div class="dc-text">
+                        <div class="dc-meta">
+                            <span class="dc-featured">Expertise juridique</span
+                            ><span class="dc-sep">·</span
+                            ><span class="dc-cat">Droit Pénal</span>
+                        </div>
+                        <h3 class="dc-title">Droit Pénal</h3>
+                        <p class="dc-body">
+                            Assistance et défense pénale rigoureuses pour
+                            protéger vos droits devant les juridictions. De la
+                            garde à vue jusqu'au jugement, je vous défends avec
+                            détermination à chaque stade de la procédure.
+                        </p>
+                        <div class="dc-tags">
+                            <span class="dc-tag">Assistance garde à vue</span
+                            ><span class="dc-tag">Défense pénale</span
+                            ><span class="dc-tag"
+                                >Représentation en justice</span
+                            ><span class="dc-tag"
+                                >Constitution partie civile</span
+                            >
+                        </div>
+                        <a href="#contact" class="dc-btn"
+                            >Prendre rendez-vous</a
+                        >
+                    </div>
+                    <div class="dc-img-wrap">
+                        <img
+                            class="dc-img"
+                            src="https://images.unsplash.com/photo-1436450412740-6b988f486c6b?w=900&q=80&fit=crop"
+                            alt="Droit Pénal"
+                        />
+                        <div class="dc-tint"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="reveal-left">
+                <div class="stag">Contact</div>
+                <h2 class="contact-h">
+                    Parlons de<br />votre <em>situation</em>
+                </h2>
+                <p class="contact-sub">
+                    N'hésitez pas à me contacter pour discuter de votre
+                    situation. Je suis à votre écoute et vous répondrai dans les
+                    meilleurs délais.
+                </p>
+                <div class="icard reveal">
+                    <div class="icard-icon">📍</div>
+                    <div>
+                        <div class="icard-label">Adresse</div>
+                        <div class="icard-value">
+                            Bertoua, Région de l'Est<br />Cameroun 🇨🇲
+                        </div>
+                    </div>
+                </div>
+                <div class="icard reveal" style="transition-delay: 0.1s">
+                    <div class="icard-icon">📞</div>
+                    <div>
+                        <div class="icard-label">Téléphone</div>
+                        <div class="icard-value">
+                            +237 620 242 468<br />Lun – Ven : 8h – 17h
+                        </div>
+                    </div>
+                </div>
+                <div class="icard reveal" style="transition-delay: 0.2s">
+                    <div class="icard-icon">✉</div>
+                    <div>
+                        <div class="icard-label">Email</div>
+                        <div class="icard-value">
+                            contact@cabinet-tawet.cm<br />Réponse sous 24h
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-wrap reveal-right">
+                <h3 class="form-title">Demande de <em>Rendez-vous</em></h3>
+                <form id="contactForm">
+                    <div class="frow">
+                        <div class="fg">
+                            <label>Nom complet</label
+                            ><input
+                                type="text"
+                                id="nom"
+                                name="nom"
+                                required
+                                placeholder="Votre nom"
+                            />
+                        </div>
+                        <div class="fg">
+                            <label>Téléphone</label
+                            ><input
+                                type="tel"
+                                id="telephone"
+                                name="telephone"
+                                required
+                                placeholder="+237 …"
+                            />
+                        </div>
+                    </div>
+                    <div class="fg">
+                        <label>Email</label
+                        ><input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="vous@exemple.com"
+                        />
+                    </div>
+                    <div class="fg">
+                        <label>Domaine juridique</label>
+                        <select id="domaine" name="domaine" required>
+                            <option value="">Sélectionnez un domaine</option>
+                            <option value="civil">Droit Civil</option>
+                            <option value="famille">Droit de la Famille</option>
+                            <option value="affaires">Droit des Affaires</option>
+                            <option value="immobilier">Droit Immobilier</option>
+                            <option value="travail">Droit du Travail</option>
+                            <option value="penal">Droit Pénal</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label>Votre situation</label
+                        ><textarea
+                            id="message"
+                            name="message"
+                            required
+                            placeholder="Décrivez brièvement votre situation…"
+                        ></textarea>
+                    </div>
+                    <button type="submit" class="btn-send">
+                        <span>Envoyer ma demande →</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-glow"></div>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>Cabinet Maître TAWET</h3>
+                    <p>
+                        Avocate au Barreau du Cameroun depuis 2003, basée à
+                        Bertoua. Expertise juridique, engagement humain et
+                        défense de vos droits dans la région de l'Est du
+                        Cameroun.
+                    </p>
+                </div>
+                <div class="fc">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#about">À Propos</a></li>
+                        <li><a href="#services">Compétences</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="fc">
+                    <h4>Domaines</h4>
+                    <ul>
+                        <li><a href="#services">Droit Civil</a></li>
+                        <li><a href="#services">Famille</a></li>
+                        <li><a href="#services">Affaires</a></li>
+                        <li><a href="#services">Immobilier</a></li>
+                        <li><a href="#services">Travail</a></li>
+                        <li><a href="#services">Pénal</a></li>
+                    </ul>
+                </div>
+                <div class="fc">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Bertoua, Est Cameroun</li>
+                        <li>+237 620 242 468</li>
+                        <li>
+                            <a href="mailto:contact@cabinet-tawet.cm"
+                                >contact@cabinet-tawet.cm</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copy"
+                    >&copy; 2026 Maître NGO DIYANI J. épouse TAWET — Tous droits
+                    réservés.</span
+                >
+                <span class="footer-rule">Avocate au Barreau du Cameroun</span>
+            </div>
+        </footer>
+
+        <div class="modal" id="confirmModal">
+            <div class="modal-box">
+                <span class="modal-icon">✅</span>
+                <h3>Demande envoyée !</h3>
+                <p>
+                    Votre demande de rendez-vous a bien été enregistrée. Je vous
+                    contacterai dans les plus brefs délais.
+                </p>
+                <button class="btn-close-modal" onclick="closeModal()">
+                    Fermer
+                </button>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const c = document.getElementById("particles"),
+                    ctx = c.getContext("2d");
+                let W,
+                    H,
+                    pts = [];
+                const colors = [
+                    "rgba(37,99,235,",
+                    "rgba(6,182,212,",
+                    "rgba(245,158,11,",
+                    "rgba(124,58,237,",
+                ];
+                function resize() {
+                    W = c.width = window.innerWidth;
+                    H = c.height = window.innerHeight;
+                }
+                resize();
+                window.addEventListener("resize", resize);
+                for (let i = 0; i < 55; i++)
+                    pts.push({
+                        x: Math.random() * window.innerWidth,
+                        y: Math.random() * window.innerHeight,
+                        vx: (Math.random() - 0.5) * 0.2,
+                        vy: (Math.random() - 0.5) * 0.2,
+                        r: Math.random() * 1.5 + 0.3,
+                        c: colors[Math.floor(Math.random() * colors.length)],
+                    });
+                function draw() {
+                    ctx.clearRect(0, 0, W, H);
+                    pts.forEach((p) => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        if (p.x < 0) p.x = W;
+                        if (p.x > W) p.x = 0;
+                        if (p.y < 0) p.y = H;
+                        if (p.y > H) p.y = 0;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.c + ".5)";
+                        ctx.fill();
+                    });
+                    for (let i = 0; i < pts.length; i++)
+                        for (let j = i + 1; j < pts.length; j++) {
+                            const d = Math.hypot(
+                                pts[i].x - pts[j].x,
+                                pts[i].y - pts[j].y,
+                            );
+                            if (d < 120) {
+                                ctx.beginPath();
+                                ctx.moveTo(pts[i].x, pts[i].y);
+                                ctx.lineTo(pts[j].x, pts[j].y);
+                                ctx.strokeStyle = `rgba(37,99,235,${0.06 * (1 - d / 120)})`;
+                                ctx.lineWidth = 0.6;
+                                ctx.stroke();
+                            }
+                        }
+                    requestAnimationFrame(draw);
+                }
+                draw();
+            })();
+
+            window.addEventListener("scroll", () =>
+                document
+                    .getElementById("navbar")
+                    .classList.toggle("solid", scrollY > 80),
+            );
+
+            document.addEventListener("mousemove", (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 18,
+                    y = (e.clientY / window.innerHeight - 0.5) * 18;
+                const orbs = document.querySelectorAll(".lorb");
+                if (orbs[0])
+                    orbs[0].style.transform = `translate(${x * 0.5}px,${y * 0.5}px)`;
+                if (orbs[1])
+                    orbs[1].style.transform = `translate(${-x * 0.4}px,${-y * 0.4}px)`;
+                if (orbs[2])
+                    orbs[2].style.transform = `translate(${x * 0.8}px,${y * 0.8}px)`;
+                if (orbs[3])
+                    orbs[3].style.transform = `translate(${-x * 0.3}px,${-y * 0.3}px)`;
+                const card = document.getElementById("portraitCard");
+                if (card) {
+                    const r = card.getBoundingClientRect();
+                    const dx =
+                        ((e.clientX - (r.left + r.width / 2)) / r.width) * 14;
+                    const dy =
+                        ((e.clientY - (r.top + r.height / 2)) / r.height) * 14;
+                    card.querySelector(".portrait-card-inner").style.transform =
+                        `rotateY(${dx}deg) rotateX(${-dy}deg)`;
+                }
+            });
+
+            const revEls = document.querySelectorAll(
+                ".reveal,.reveal-left,.reveal-right,.reveal-scale",
+            );
+            const obs = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((e, i) => {
+                        if (e.isIntersecting) {
+                            setTimeout(
+                                () => e.target.classList.add("visible"),
+                                i * 55,
+                            );
+                            obs.unobserve(e.target);
+                        }
+                    });
+                },
+                { threshold: 0.08 },
+            );
+            revEls.forEach((el) => obs.observe(el));
+
+            document
+                .getElementById("contactForm")
+                .addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const nom = document.getElementById("nom").value,
+                        telephone = document.getElementById("telephone").value,
+                        email = document.getElementById("email").value,
+                        domaine = document.getElementById("domaine").value,
+                        message = document.getElementById("message").value;
+                    fetch("send_form.php", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                        },
+                        body: `nom=${encodeURIComponent(nom)}&telephone=${encodeURIComponent(telephone)}&email=${encodeURIComponent(email)}&domaine=${encodeURIComponent(domaine)}&message=${encodeURIComponent(message)}`,
+                    })
+                        .then((r) => r.text())
+                        .then((data) => {
+                            if (data.includes("success")) {
+                                document
+                                    .getElementById("confirmModal")
+                                    .classList.add("active");
+                                e.target.reset();
+                                const msg = encodeURIComponent(
+                                    `Bonjour, j'ai rempli le formulaire du site.\n\nNom: ${nom}\nTéléphone: ${telephone}\nEmail: ${email}\nDomaine: ${domaine}\nMessage: ${message}`,
+                                );
+                                setTimeout(
+                                    () =>
+                                        window.open(
+                                            `https://wa.me/237620242468?text=${msg}`,
+                                            "_blank",
+                                        ),
+                                    2000,
+                                );
+                            } else {
+                                alert(
+                                    "Une erreur est survenue. Veuillez réessayer ou nous contacter directement.",
+                                );
+                            }
+                        })
+                        .catch(() =>
+                            alert(
+                                "Erreur de connexion. Vérifiez votre connexion et réessayez.",
+                            ),
+                        );
+                });
+            function closeModal() {
+                document
+                    .getElementById("confirmModal")
+                    .classList.remove("active");
+            }
+            document
+                .getElementById("confirmModal")
+                .addEventListener("click", (e) => {
+                    if (e.target === e.currentTarget) closeModal();
+                });
+            document.querySelectorAll('a[href^="#"]').forEach((a) =>
+                a.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const t = document.querySelector(a.getAttribute("href"));
+                    if (t) t.scrollIntoView({ behavior: "smooth" });
+                }),
+            );
+        </script>
+    </body>
+</html>
